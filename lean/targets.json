@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "5aa459d1881e29dd7e433eb8f069d4c59279eacfb9bbcaba0ea6051e4cb5eecd",
       "source": {
-        "revision": "ef853bb53c2e25857df0880cebbf3a6ed2dd2a08",
+        "revision": "39f2cf0154cbd30fe1b42acf2dd8a0250043443e",
         "path": "README.md",
-        "sha256": "3cd15d9a205f70a430fcdf91d88361676bd6f27e5cc11e78d0efcdb65a511a94",
+        "sha256": "8a48fcde37d003a563a8b857a897828d39843e53d11a3ad8407950a7cfe2e567",
         "authors": [
           "Ruslan Sharipov"
         ],
