@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5aa459d1881e29dd7e433eb8f069d4c59279eacfb9bbcaba0ea6051e4cb5eecd",
-      "source": {
-        "revision": "39f2cf0154cbd30fe1b42acf2dd8a0250043443e",
-        "path": "README.md",
-        "sha256": "8a48fcde37d003a563a8b857a897828d39843e53d11a3ad8407950a7cfe2e567",
-        "authors": [
-          "Ruslan Sharipov"
-        ],
-        "locator": "Perfect Cuboids and Irreducible Polynomials, arXiv:1108.5348v1, Section 1, page 1, definition of a perfect cuboid and the following paragraph on its existence.",
-        "prior_credit": "Ruslan Sharipov is credited for the documented 2011 formulation. The first proposer and the year the question was first posed remain unknown."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a rectangular cuboid whose edges, face diagonals, and space diagonal all have positive integer lengths?\n\nLet $a,b,c$ be the edge lengths, $d_{ab},d_{ac},d_{bc}$ the face diagonal lengths for the three pairs of edges, and $D$ the space diagonal length. The lengths must satisfy the following equations.\n\n$$\n\\begin{aligned}\na^2+b^2 &= d_{ab}^2,\\\\\na^2+c^2 &= d_{ac}^2,\\\\\nb^2+c^2 &= d_{bc}^2,\\\\\na^2+b^2+c^2 &= D^2.\n\\end{aligned}\n$$",
@@ -35,7 +23,43 @@
           "title": "完美长方体",
           "value": "将几何存在问题写成精确的整数条件。一个长方体须同时满足三组面对角线与体对角线的勾股等式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零棱会使三维长方体退化，并由 ℕ+ 排除。相等棱和公因子大于一的棱长组合仍在检查范围内。对任一候选，四个平方和严格为正，故零不能成为对角线见证。",
+        "correspondence": {
+          "conclusion": "冻结命题 P 断言至少一组正整数棱同时满足四项平方条件。证明 P 给出存在性。证明 ¬P 排除全部正整数棱长组合，即每组三棱至少有一项平方条件失败。",
+          "correspondence": "欧氏勾股定理把任一原题长方体送到四个平方见证。反过来，用满足条件的三个正整数作三个坐标区间的边长，勾股定理给出四个平方和。其正平方根就是相应的对角线长度。",
+          "definitions": "三条棱代表三个坐标方向。六个矩形面按两条棱的方向分成三对，同组各面对角线等长。四条体对角线等长。每个 IsSquare 表示对应平方和具有一个正整数平方根。",
+          "hypotheses": "棱和对角线都是非退化欧氏长方体的长度，故取正整数。三个 ℕ+ 变量与四项平方根给出全部七个长度。各组长度允许重合，题面没有施加排序或互质条件。",
+          "reviewer": "site-review--Ll86rZ_yPlPBuumfJ4sEvzmvU_URiqZfHWX8ZhUWUM",
+          "scope": "准入范围是三维完美长方体的存在性。固定论文同篇的三条不可约性猜想以及上游四维和任意高维欧拉砖问题分别有各自的参数或维度，均位于本题范围之外。",
+          "source_statement": "Sharipov 的《Perfect Cuboids and Irreducible Polynomials》arXiv:1108.5348v1 页眉标明 2011 年 8 月 26 日。第 1 节第 1 页第一段定义 Euler cuboid 与 perfect cuboid，第二段明问能否找到完美长方体或证明它不存在。 https://arxiv.org/pdf/1108.5348v1#page=1"
+        },
+        "dependencies": "冻结 Target.lean 导入 Mathlib，命题使用正自然数、幂、加法、合取和 IsSquare。其定义展开可对照固定上游第 36 至 43 行及第 55 至 57 行。该版本管理题面、假设和登记的 Lean 表达式均与冻结文件对应。KaTeX 0.19.1 严格模式解析两种语言各 6 处公式，其中展示公式各含 4 行。本站目标的正式 elaboration 与解答验收由对应题仓流程产生。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/EulerBrick.lean#L36-L57",
+        "domains": "外层存在量词只绑定三条正整数棱长。每项 IsSquare 在由 ℕ+ 棱长确定的类型中独立绑定平方根。四个根合起来对应双语题面中同一组三棱的三个面对角线长度及一个体对角线长度。",
+        "evidence": {
+          "audit_sha256": "3132216c64a45f545c84812ec3e57ccecc96795776eaae051bed7cab94a9b43b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89bb5366eba5b8508158cd85c5d5f35effadf92c2ae3c1fa892aa0d0692090d3"
+        },
+        "nonvacuity": "三元组四十四、一百一十七、二百四十的三个面平方和是 15625、59536、71289，分别为 125、244、267 的平方。体平方和 73225 严格介于 270 与 271 的平方之间，显示四项条件中的体对角线条件有独立作用。",
+        "preparer": "site-publication-39f2cf0154cbd30fe1b42acf2dd8a0250043443e",
+        "reviewer": "site-review--Ll86rZ_yPlPBuumfJ4sEvzmvU_URiqZfHWX8ZhUWUM",
+        "source_sha256": "8a48fcde37d003a563a8b857a897828d39843e53d11a3ad8407950a7cfe2e567",
+        "target_digest": "5aa459d1881e29dd7e433eb8f069d4c59279eacfb9bbcaba0ea6051e4cb5eecd"
+      },
+      "source": {
+        "authors": [
+          "Ruslan Sharipov"
+        ],
+        "locator": "Perfect Cuboids and Irreducible Polynomials, arXiv:1108.5348v1, Section 1, page 1, definition of a perfect cuboid and the following paragraph on its existence.",
+        "path": "README.md",
+        "prior_credit": "Ruslan Sharipov is credited for the documented 2011 formulation. The first proposer and the year the question was first posed remain unknown.",
+        "revision": "39f2cf0154cbd30fe1b42acf2dd8a0250043443e",
+        "sha256": "8a48fcde37d003a563a8b857a897828d39843e53d11a3ad8407950a7cfe2e567"
+      },
+      "state": "ready",
+      "target_digest": "5aa459d1881e29dd7e433eb8f069d4c59279eacfb9bbcaba0ea6051e4cb5eecd"
     }
   }
 }
