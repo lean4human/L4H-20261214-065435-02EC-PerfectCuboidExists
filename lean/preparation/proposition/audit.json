@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "棱长为零的退化长方体被类型排除。量词也覆盖所有正整数棱的顺序以及公因子大于一的组合。",
+      "clause": "existence",
+      "conclusion": "整个合取在同一组棱长上成立即回答有。证明冻结合取存在式的否定回答无，涵盖每组正整数棱长。",
+      "definitions": "矩形长方体由三个正长度构造。相对的面具有相同的两边，得到三个面对角线类型。体对角线由三个互相正交方向上的位移决定。",
+      "dependencies": "三维长方体与四个平方和的双向对应使用勾股定理和正平方根的唯一性。上游完美长方体定义展开后给出冻结合取。",
+      "hypotheses": "每个长度的整数性属于同一候选对象的要求。Lean 把棱长正性放入 ℕ+，对角线整长由相应平方根的存在编码。",
+      "nonvacuity": "三个正整数变量均可取一，四项平方条件仍需核验。此时面对角线的平方和为二，说明正性本身不能制造见证。",
+      "quantifiers": "原句问是否存在一个长方体。三个 ℕ+ 存在量词约束同一几何对象的三条棱，四个根可依赖该三元组，每个根只服务于自己的等式。",
+      "scope_and_credit": "沙里波夫 2011 年固定版第 1 节前两段记录这项存在问题。论文把欧拉的相关历史归于三棱和面对角线整长的问题。首提人及首提年份留待有证据时补入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若任一根等于零，其平方也为零，与至少两个正平方相加矛盾。若允许任一棱为零则改变几何定义，ℕ+ 已将其排除。",
+      "clause": "positive-integer-lengths",
+      "conclusion": "从 Lean 四个平方根可恢复满足七个正性条件的双语题面见证。反向把题面的四个对角线长度用作各自平方根。",
+      "definitions": "正整数长度与 Lean 的正自然数在此一一对应。每个实际平方和为正，若用自然数读出完全平方的见证，见证自然大于零。",
+      "dependencies": "需要正自然数上的加法、乘法和乘方保留正性，并使用 IsSquare 的见证定义。正根长度与几何定义由勾股等式连接。",
+      "hypotheses": "题面 $\\mathbb{Z}_{>0}$ 约束包含三个边长符号和四个对角线符号。Lean 不需另添 d 或 D 的不等式。",
+      "nonvacuity": "一是合法的正整数棱长，数据范围有元素。能否同时获得四个整数平方根须由合取另行判断，正性并不预设结论。",
+      "quantifiers": "七个长度都在原问的存在范围内。Lean 外层绑定三条棱，其余四个正整数见证分别由四个 IsSquare 绑定。",
+      "scope_and_credit": "双语题面明确写出非退化长方体长度的正性。冻结目标用正自然数编码正整数长度，保留了原问的定义域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 或 b 为零会改变几何含义并已排除。a 与 b 相等的候选仍在量词域内，是否满足由此平方条件决定。",
+      "clause": "face-ab",
+      "conclusion": "IsSquare (a ^ 2 + b ^ 2) 逐项等价于存在正整数 d_ab 满足这一行等式，且该项与另外三项在同一组 a、b、c 上合取。",
+      "definitions": "a 与 b 为同一个矩形面相邻的两条垂直棱。其两条对角线及对面两条对角线均长为 d_ab，平方等于 a²+b²。",
+      "dependencies": "该行依赖二维勾股定理、正整数平方根语义，以及其他平行面对同一 a 与 b 具有相同边长。",
+      "hypotheses": "a 与 b 由外层 ℕ+ 给出。a²+b² 正，因此 d_ab 可取正的整长见证，无需加入与 c 的额外关系。",
+      "nonvacuity": "a 为三、b 为四时得到二十五，根是五。a 和 b 同为一时得到二，此项失败，说明它实际约束输入。",
+      "quantifiers": "给定外层 a、b、c，此项只存在量化一个对应 a 与 b 的面对角线长度。该长度可依赖 a、b，和另外三个对角线见证独立。",
+      "scope_and_credit": "该关系是沙里波夫第 1 节欧拉长方体定义中的一项，论文式（3.3）的第一式写出对应关系。固定 Formal Conjectures 第 36 至 37 行将它纳入三项合取。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 a 与 c 均为一时平方和是二，清楚区分合法棱长与可满足的平方和。相对面和同一面两条对角线不增加数值条件。",
+      "clause": "face-ac",
+      "conclusion": "IsSquare (a ^ 2 + c ^ 2) 恰好提供本组面的整长见证。对角线长度取该平方和的正根，并与其余三项同时满足。",
+      "definitions": "a 与 c 张成第二种矩形面。其对角线只沿这两个垂直方向位移，平方等于 a²+c²，对应下标 ac。",
+      "dependencies": "第二个 IsSquare 的操作数只使用 a 与 c 的平方。其几何解释依赖二者正交及相对面边长相同。",
+      "hypotheses": "a 与 c 各为同一三元组中的正自然数，故 a²+c² 严格为正。b 在这一行不参与计算，仍受全式约束。",
+      "nonvacuity": "a 取五、c 取十二时，本项由十三见证。另两种面和体对角线仍要各自检查，一个面的见证不足以回答原问。",
+      "quantifiers": "给定同一组三棱，此项存在量化 a 与 c 对应的根。它与 a、b 面的根分别由不同的 IsSquare 绑定。",
+      "scope_and_credit": "该关系覆盖另一组独立的矩形面。沙里波夫论文式（3.3）的第三式给出第一与第三坐标棱的关系，平方和交换顺序后等价。上游第 37 行的第二个平方条件相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果省去此项就遗漏一组面。取 a=12、b=5、c=9 时前两项的根分别为 13 和 15，b²+c² 为 106，说明前两项没有覆盖本项。",
+      "clause": "face-bc",
+      "conclusion": "IsSquare (b ^ 2 + c ^ 2) 对应第三行等式的正整数解，并保留与另外两种面和体对角线的合取。",
+      "definitions": "b 与 c 确定第三种矩形面的两个正交方向。d_bc 表示该组面对角线共用的正长度，平方等于 b²+c²。",
+      "dependencies": "本项使用第三个两棱平方和与同一个 IsSquare 定义。几何对应所需的是第三组面中的直角和正的对角线长度。",
+      "hypotheses": "b 与 c 均被 ℕ+ 强制为正，所以 b²+c² 大于零。无需再为这两个棱增加互质、大小顺序或互异假设。",
+      "nonvacuity": "例如 b=8、c=15 给出 289，根为 17。b=8、c=14 给出 260，介于 16 与 17 的平方之间，因而被此项排除。",
+      "quantifiers": "b 与 c 仍是外层三元组中同一组数值。本项为这一对棱另取一个存在见证，所有见证可同时选取。",
+      "scope_and_credit": "该关系覆盖第三组矩形面。沙里波夫论文式（3.3）的第二式给出第二与第三坐标棱的关系，固定上游第 37 行把它放在欧拉砖的第三项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三条棱取三、四、十二时体平方和是 169，体对角线长十三。a 与 c 的平方和 153 介于十二与十三的平方之间，故体条件单独成立也不足以构造见证。",
+      "clause": "space-diagonal",
+      "conclusion": "第四项 IsSquare 等价于双语题面最后一行具有一个正整数 D。加上前三行后正好断言原文定义的完美长方体存在。",
+      "definitions": "取一条面对角线与垂直该面的棱作为直角三角形的两条直角边，得到体对角线为斜边。故其正长度 D 的平方等于三棱平方之和。",
+      "dependencies": "从矩形面的二维勾股式再对第三个垂直方向使用勾股定理得到空间公式。平方根存在性仍用同一个 IsSquare 表达。",
+      "hypotheses": "三个加数都是同一组正自然数棱长的平方。体平方和严格为正，无须额外假设体对角线非零。",
+      "nonvacuity": "三棱取四十四、一百一十七、二百四十时三项面条件都满足，但体平方和 73225 位于 270² 与 271² 之间，最后一项会淘汰这组候选。",
+      "quantifiers": "第四个存在见证 D 可依赖三个外层棱长。它在三个面条件之外加入同一合取，仍然指向同一个三维长方体。",
+      "scope_and_credit": "体对角线整长来自沙里波夫第 1 节第一段对完美长方体的定义。上游第 42 至 43 行把它加到 Euler brick 条件上，区别于只要求面对角线整长的高维另题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89bb5366eba5b8508158cd85c5d5f35effadf92c2ae3c1fa892aa0d0692090d3",
+  "repository": "lean4human/L4H-20261214-065435-02EC-PerfectCuboidExists",
+  "reviewer_operation": "site-review--Ll86rZ_yPlPBuumfJ4sEvzmvU_URiqZfHWX8ZhUWUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结 revision 3 的管理回读、题面与目标坐标一致，目标文件 SHA-256 匹配 targetDigest。原核读登记定位的 Sharipov PDF 与上游 Lean 文件均通过登记的 SHA-256 核对。简报中的 workers/1103-043 目录缺失，沿原核读登记及逐题实现回执所指的这两份固定原件完成了独立核读。KaTeX 0.19.1 严格模式成功渲染中英题面和假设各 6 处公式，其中展示公式各含 4 个等式，两种语言的式子、下标和正整数域一致。\n\nSharipov 的 v1 第 1 节前两段定义所问对象并写明“The problem of finding perfect cuboids or proving their non-existence is an open mathematical problem.” 第 1 节的定理 1.1 和第 4 节的定理 4.1 给出等价规约。第 6 节仅检查有界的规约参数，第 7 节从 5.1、5.2、5.3 三条猜想的合取条件性推出不存在。因此原稿以 open-question 登记，来源用 research-paper，学科为 number-theory 与 diophantine-equations。经典名题归类与该版引言记录的长期研究相符。主引文的确定版本、日期、页码和 open-as-of 角色均有原文支撑。sourceYear 为文献年份，proposers 留空。该版第 8 页 [25] 已列 Guy 1994 年对同一个存在问题的记录，支持将 Sharipov 归功限定为可定位的表述。 https://arxiv.org/pdf/1108.5348v1#page=1 https://arxiv.org/pdf/1108.5348v1#page=7 https://arxiv.org/pdf/1108.5348v1#page=8\n\n固定 Formal Conjectures 源 9bc65daced6ad17f08f3fada894af359ce75c38b 第 36 至 43 行及第 55 至 57 行给出与冻结目标一致的正向存在陈述，证明体为 sorry。第 63 与 71 行分别为四维和更高维欧拉砖另题。源文件第 1 至 15 行标示 Apache-2.0。管理回读将此来源归给 The Formal Conjectures Authors 并作普通形式化引文，定位和角色符合实际。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/EulerBrick.lean#L36-L73\n\n该固定文件第 95 至 109 行另指向 34c93bbad127a9a5354b9d53478d338eb65edb88 第 1804 行的 cuboidOne。尽管该证明源的注释写了 formal disproof，声明类型和证明体均指向正向的 CuboidOne，覆盖原论文猜想 5.1 的八次多项式不可约性。此处 Lean 的参数 a、b 对应原式（5.6）的 u、a。固定证明源也标示 Apache-2.0。Valery Asiryan 的 arXiv:2510.11768v1 摘要报告同一八次多项式的不可约性论证，页面标示 CC BY 4.0。两项资料的范围均止于第一条猜想。固定索引的 cuboid_perfect_euler_brick 声明仍同时要求三条猜想，第二与第三条的声明均为 sorry。现有原件未提供本题的完整 P 或 ¬P 解答，因此同修订引文没有解答角色可补录。 https://github.com/google-deepmind/formal-conjectures/blob/34c93bbad127a9a5354b9d53478d338eb65edb88/FormalConjectures/Wikipedia/EulerBrick.lean#L1794-L1810 https://arxiv.org/abs/2510.11768v1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/EulerBrick.lean#L120-L156\n\n四个条件在同一个正整数棱长三元组上合取，故 P 和 ¬P 分别回答原问的存在和不存在两种方向。学术引文及固定源码可支持本次题面准入。Lean4Human 的 elaboration、证明方向和最终 proved 或 disproved 状态由固定提交对应的正式题仓检查及回执确定。",
+  "source_digest": "8a48fcde37d003a563a8b857a897828d39843e53d11a3ad8407950a7cfe2e567",
+  "target_id": "proposition"
+}
