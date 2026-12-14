@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-065435-02EC-PerfectCuboidExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5aa459d1881e29dd7e433eb8f069d4c59279eacfb9bbcaba0ea6051e4cb5eecd",
+      "source": {
+        "revision": "ef853bb53c2e25857df0880cebbf3a6ed2dd2a08",
+        "path": "README.md",
+        "sha256": "3cd15d9a205f70a430fcdf91d88361676bd6f27e5cc11e78d0efcdb65a511a94",
+        "authors": [
+          "Ruslan Sharipov"
+        ],
+        "locator": "Perfect Cuboids and Irreducible Polynomials, arXiv:1108.5348v1, Section 1, page 1, definition of a perfect cuboid and the following paragraph on its existence.",
+        "prior_credit": "Ruslan Sharipov is credited for the documented 2011 formulation. The first proposer and the year the question was first posed remain unknown."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a rectangular cuboid whose edges, face diagonals, and space diagonal all have positive integer lengths?\n\nLet $a,b,c$ be the edge lengths, $d_{ab},d_{ac},d_{bc}$ the face diagonal lengths for the three pairs of edges, and $D$ the space diagonal length. The lengths must satisfy the following equations.\n\n$$\n\\begin{aligned}\na^2+b^2 &= d_{ab}^2,\\\\\na^2+c^2 &= d_{ac}^2,\\\\\nb^2+c^2 &= d_{bc}^2,\\\\\na^2+b^2+c^2 &= D^2.\n\\end{aligned}\n$$",
+          "title": "Perfect Cuboid",
+          "value": "This formulation gives an exact test for the geometric existence question. A witness must satisfy the Pythagorean equations for all three face diagonal lengths and the space diagonal length at once."
+        },
+        "zh": {
+          "statement": "是否存在一个长方体，使其棱长、每条面对角线的长度和体对角线的长度都是正整数？\n\n设三条棱的长度为 $a,b,c$，三组面的对角线长度分别为 $d_{ab},d_{ac},d_{bc}$，体对角线的长度为 $D$。这些长度须满足下列等式。\n\n$$\n\\begin{aligned}\na^2+b^2 &= d_{ab}^2,\\\\\na^2+c^2 &= d_{ac}^2,\\\\\nb^2+c^2 &= d_{bc}^2,\\\\\na^2+b^2+c^2 &= D^2.\n\\end{aligned}\n$$",
+          "title": "完美长方体",
+          "value": "将几何存在问题写成精确的整数条件。一个长方体须同时满足三组面对角线与体对角线的勾股等式。"
+        }
+      }
+    }
+  }
 }
